@@ -73,6 +73,14 @@
   .repo-links { display: flex; flex-wrap: wrap; gap: 20px; font-weight: 600; font-size: 0.95rem; }
   .repo-links a { color: var(--accent); }
 
+  .sub-h { font-size: 1.1rem; margin: 48px 0 0; color: var(--muted); font-weight: 700; }
+  .rows { list-style: none; padding: 0; margin: 0; }
+  .rows li { display: grid; grid-template-columns: 150px 1fr; gap: 4px 24px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .rows li:last-child { border-bottom: 1px solid var(--line); }
+  .rows .when { color: var(--muted); font-size: 0.92rem; padding-top: 2px; }
+  .rows b { font-weight: 700; }
+  .rows .note { display: block; color: var(--muted); font-size: 0.92rem; }
+
   footer { grid-column: 1 / -1; color: var(--muted); font-size: 0.85rem; padding-top: 24px; }
 
   @media (max-width: 860px) {
@@ -81,6 +89,7 @@
     h1 { font-size: 2.2rem; }
     .stack { grid-template-columns: 1fr; gap: 6px; }
     .stack dd { margin-bottom: 12px; }
+    .rows li { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -89,11 +98,14 @@
   <aside>
     <h1>윤성호</h1>
     <p class="role">Backend · LLM Engineer</p>
-    <p class="intro">LLM 에이전트 구조와 그것을 받치는 백엔드를 설계합니다. 검색 품질은 평가셋으로 측정하고, 서비스는 Docker로 끝까지 띄워 확인합니다.</p>
+    <p class="intro">설계를 먼저 정리하고 TDD로 구현한 뒤, 단위·통합·시스템·E2E 테스트를 CI에서 검증합니다. 설계를 확정한 다음에는 코딩 에이전트 오케스트레이션으로 작업을 나눠 병렬로 개발합니다.</p>
     <ul class="links">
       <li><a href="https://github.com/Seongho-haru">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
         <span>github.com/Seongho-haru</span></a></li>
+      <li><a href="mailto:tgv5612@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        <span>tgv5612@gmail.com</span></a></li>
     </ul>
   </aside>
 
@@ -105,23 +117,24 @@
       <article class="project">
         <header>
           <h3 id="sf">STORYFORK</h3>
-          <span class="meta">SK네트웍스 AI 캠프 최종 프로젝트 · 2026 · 진행 중</span>
+          <span class="meta">SK네트웍스 AI 캠프 최종 프로젝트 · 2026.10–2026.12</span>
         </header>
-        <p class="project-role">PM · 인프라 · AI</p>
+        <p class="project-role">PM · AI</p>
         <p class="summary">다중 AI 에이전트 기반의 독자 참여형 스토리 창작 플랫폼. 독자가 허용된 원작 회차에서 이야기를 분기(Fork)해 자신만의 전개와 결말을 쓰고, 작가는 세계관·인물을 관리하며 AI와 함께 집필합니다.</p>
         <ul>
           <li>캐릭터별 AI가 허용된 기억·정보 범위 안에서 행동하는 다중 인물 시뮬레이션</li>
           <li>원작과 Fork, 작가 비공개 정보와 인물 지식을 분리하는 데이터 경계 설계</li>
-          <li>Frontend · Core API · AI Service를 분리한 Docker 기반 서비스 구성</li>
+          <li>LangGraph 메인 에이전트가 업무 Agent를 도구로 부르는 집필 AI 오케스트레이션</li>
+          <li>Langfuse 평가 세트로 프롬프트 버전을 채점하는 회귀 평가</li>
         </ul>
-        <p class="tech">Python · TypeScript · Kotlin · Docker · Multi-Agent</p>
-        <div class="repo-links"><a aria-describedby="sf" href="https://github.com/Seongho-haru/SKN34-FINAL-4TEAM">GitHub 저장소</a></div>
+        <p class="tech">Spring Boot · FastAPI · LangGraph · PostgreSQL · Neo4j</p>
+        <div class="repo-links"><a aria-describedby="sf" href="https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-FINAL-4TEAM">GitHub 저장소</a></div>
       </article>
 
       <article class="project">
         <header>
           <h3 id="kbo">KBO 직관 가이드 챗봇</h3>
-          <span class="meta">SK네트웍스 AI 캠프 3·4차 프로젝트 · 2026</span>
+          <span class="meta">SK네트웍스 AI 캠프 3·4차 프로젝트 · 2026.09–2026.10</span>
         </header>
         <p class="project-role">LLM 구조 · 백엔드</p>
         <p class="summary">KBO 경기·구장·예매 정보를 답하고 직관 코스를 추천하는 LLM 챗봇. 3차에서 데이터 수집 기반을 만들고, 4차에서 LangGraph 멀티 에이전트와 하이브리드 RAG로 고도화했습니다.</p>
@@ -131,29 +144,78 @@
           <li>채팅 크레딧·후불 정산, 답변 피드백, API 버저닝</li>
           <li>이미지 질문 처리와 Gemini 기반 하이라이트 영상 검증 등 멀티모달 기능</li>
         </ul>
-        <p class="tech">Django · LangGraph · Qdrant · PostgreSQL · Next.js · Docker</p>
+        <p class="tech">Django · LangGraph · Qdrant · PostgreSQL</p>
         <div class="repo-links">
-          <a aria-describedby="kbo" href="https://github.com/Seongho-haru/SKN34-4th-5Team">4차 저장소</a>
-          <a aria-describedby="kbo" href="https://github.com/Seongho-haru/SKN34-3rd-5Team">3차 저장소</a>
+          <a aria-describedby="kbo" href="https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-5Team">4차 저장소</a>
+          <a aria-describedby="kbo" href="https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-3rd-5Team">3차 저장소</a>
         </div>
       </article>
 
       <article class="project">
         <header>
           <h3 id="pbl">PBL 개인 맞춤형 학습 플랫폼</h3>
-          <span class="meta">신한대학교 · 2025.03–2025.11</span>
+          <span class="meta">신한대학교 졸업작품 · 2025.03–2025.11</span>
         </header>
         <p class="project-role">팀장 · 백엔드 · AI 데이터 파이프라인</p>
         <p class="summary">초급 개발자가 강의를 읽으면서 바로 문제를 풀고, 누구나 강의를 만들어 공유할 수 있는 문제 중심(PBL) 학습 플랫폼. 3인 팀을 이끌며 백엔드와 AI 데이터 파이프라인을 맡았습니다.</p>
         <ul>
           <li>Spring Boot API 서버, 마크다운 이론 강의와 코딩 문제 강의 통합 관리</li>
           <li>Judge0 기반 다국어 코드 실행과 테스트케이스 자동 채점</li>
+          <li>AI 어시스턴트 기능 연동, 백엔드 통합과 유지보수</li>
         </ul>
-        <p class="tech">Java 17 · Spring Boot 3.2 · PostgreSQL · Redis · Qdrant · MinIO · Judge0</p>
+        <p class="tech">Spring Boot 3.2 · PostgreSQL · Redis · Qdrant · MinIO · Judge0</p>
         <div class="repo-links">
           <a aria-describedby="pbl" href="https://youtu.be/fqitJZCgcBY">데모 영상</a>
           <a aria-describedby="pbl" href="https://github.com/Seongho-haru/PBL-backend">Backend 저장소</a>
           <a aria-describedby="pbl" href="https://github.com/Seongho-haru/PBL-Ai">AI 파이프라인 저장소</a>
+          <a aria-describedby="pbl" href="https://drive.google.com/file/d/1T9ZrnuHpIq_XMxyWj7FHmqOF4KBAf-Oz/view">최종 보고서</a>
+        </div>
+      </article>
+
+      <h3 class="sub-h">연구 · 기타 프로젝트</h3>
+
+      <article class="project">
+        <header>
+          <h3 id="learnit">ChatGPT 기반 학습 지원 플랫폼 (Learn-IT)</h3>
+          <span class="meta">2024.04–2024.12 · 대한전자공학회 논문</span>
+        </header>
+        <p class="project-role">OCR·LLM 데이터 전처리 · RAG 파이프라인</p>
+        <p class="summary">강의 PDF를 OCR과 LLM으로 전처리하고 RAG로 학습 문제를 생성하는 학습 지원 플랫폼.</p>
+        <p class="tech">Flask · Celery · CLOVA OCR · LangChain · Chroma</p>
+        <div class="repo-links">
+          <a aria-describedby="learnit" href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12036448">논문</a>
+          <a aria-describedby="learnit" href="https://github.com/nyangdev/microstone">AI 서버 저장소</a>
+          <a aria-describedby="learnit" href="https://github.com/nyangdev/Learn-IT-Backend">Backend 저장소</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <header>
+          <h3 id="obj">이물질 검출을 위한 딥러닝 기반 객체 탐지 연구</h3>
+          <span class="meta">신한대학교 과제연구 · 2024.10–2024.12</span>
+        </header>
+        <ul>
+          <li>MMDetection 기반 객체 탐지 모델 학습·검증</li>
+          <li>OPAI 이미지 전처리 개선</li>
+        </ul>
+        <p class="tech">MMDetection · PyTorch</p>
+        <div class="repo-links"><a aria-describedby="obj" href="https://drive.google.com/file/d/1BVyhhTo6aJPWrDlYGoHMDwKdMMdnLyh9/view">신한 과제연구 보고서(윤성호)</a></div>
+      </article>
+
+      <article class="project">
+        <header>
+          <h3 id="label">딥러닝 학습을 위한 반자동 라벨링툴</h3>
+          <span class="meta">2023.09–2023.12</span>
+        </header>
+        <ul>
+          <li>YOLOv8 모델 학습·검증</li>
+          <li>반자동 라벨링 툴 개발</li>
+          <li>AutoLabel · AnyLabeling 방식 비교·분석</li>
+        </ul>
+        <p class="tech">YOLOv8 · PyTorch</p>
+        <div class="repo-links">
+          <a aria-describedby="label" href="https://github.com/Seongho-haru/labelImg_revision">GitHub 저장소</a>
+          <a aria-describedby="label" href="https://drive.google.com/file/d/1g6_45aAPXfeIElIDdM7EOzuNo3nfxIb6/view">결과보고서</a>
         </div>
       </article>
     </section>
@@ -162,16 +224,50 @@
       <h2 id="stack-h">기술 스택</h2>
       <dl class="stack">
         <dt>LLM · AI</dt>
-        <dd><span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">Qdrant</span><span class="tag">ChromaDB</span><span class="tag">OpenAI</span><span class="tag">Gemini</span></dd>
+        <dd><span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">Qdrant</span><span class="tag">ChromaDB</span><span class="tag">OpenAI</span><span class="tag">Gemini</span><span class="tag">YOLOv8</span><span class="tag">MMDetection</span></dd>
         <dt>Backend</dt>
-        <dd><span class="tag">Python</span><span class="tag">Django</span><span class="tag">Java 17</span><span class="tag">Spring Boot 3</span><span class="tag">Celery</span></dd>
+        <dd><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Django</span><span class="tag">Java</span><span class="tag">Spring Boot 3</span><span class="tag">Celery</span></dd>
         <dt>Data</dt>
-        <dd><span class="tag">PostgreSQL</span><span class="tag">pgvector</span><span class="tag">Redis</span><span class="tag">MinIO</span></dd>
+        <dd><span class="tag">PostgreSQL</span><span class="tag">pgvector</span><span class="tag">Neo4j</span><span class="tag">Redis</span><span class="tag">MinIO</span></dd>
         <dt>Infra</dt>
         <dd><span class="tag">Docker Compose</span><span class="tag">Nginx</span><span class="tag">GitHub Actions</span></dd>
         <dt>Frontend</dt>
-        <dd><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">React</span></dd>
+        <dd><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Next.js</span></dd>
       </dl>
+    </section>
+
+    <section aria-labelledby="edu-h">
+      <h2 id="edu-h">학력 · 교육</h2>
+      <ul class="rows">
+        <li><span class="when">2026.06–2026.12</span><span><b>SK네트웍스 Family AI 캠프 34기</b> 수료<span class="note">LLM·RAG·에이전트 서비스 프로젝트 4회 수행</span></span></li>
+        <li><span class="when">2020.02–2027.02</span><span><b>신한대학교 소프트웨어융합학과</b> 졸업 예정<span class="note">학점 3.71 / 4.5</span></span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="act-h">
+      <h2 id="act-h">수상 · 활동</h2>
+      <ul class="rows">
+        <li><span class="when">2024.11</span><span><b>대한전자공학회 추계학술대회 논문 공동 저자</b><span class="note"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12036448">LLM과 RAG를 활용한 ChatGPT 기반 학습 지원 플랫폼 구축</a></span></span></li>
+        <li><span class="when">2024.06–2025.03</span><span><b>진로동아리 WHIPLASH</b><span class="note">진로동아리 성과 공유 경진대회 최우수상 · 2024 AI 안전 신뢰성 워크숍 참여</span></span></li>
+        <li><span class="when">2025.01</span><span><b>SW 창업 캠프</b><span class="note">Google Design Sprint로 창업 아이템 기획 · Figma 프로토타입 · 사용자 테스트와 피봇</span></span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cert-h">
+      <h2 id="cert-h">자격증</h2>
+      <ul class="rows">
+        <li><span class="when">2026.09</span><span><b>정보처리기사</b></span></li>
+        <li><span class="when">2021.04</span><span><b>네트워크 관리사 2급</b></span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="rep-h">
+      <h2 id="rep-h">보고서</h2>
+      <ul class="rows">
+        <li><span class="when">2025.11</span><span><a href="https://drive.google.com/file/d/1T9ZrnuHpIq_XMxyWj7FHmqOF4KBAf-Oz/view"><b>졸업작품 최종 보고서</b></a><span class="note">PBL 개인 맞춤형 학습 플랫폼</span></span></li>
+        <li><span class="when">2024.12</span><span><a href="https://drive.google.com/file/d/1BVyhhTo6aJPWrDlYGoHMDwKdMMdnLyh9/view"><b>신한 과제연구 보고서(윤성호)</b></a><span class="note">이물질 검출 객체 탐지 연구</span></span></li>
+        <li><span class="when">2023.12</span><span><a href="https://drive.google.com/file/d/1g6_45aAPXfeIElIDdM7EOzuNo3nfxIb6/view"><b>딥러닝 학습을 위한 반자동 라벨링툴 개발 - 결과보고서</b></a><span class="note">YOLOv8 · 반자동 라벨링</span></span></li>
+      </ul>
     </section>
   </main>
 
