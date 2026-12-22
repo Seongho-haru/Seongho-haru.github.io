@@ -41,3 +41,4 @@ footer{margin-top:104px;background:var(--soft);padding:56px 0}footer p{margin:0 
 .home footer{margin-top:0}
 @media(max-width:700px){body{font-size:16px}.w{padding:0 20px}.hero{padding:64px 0}.proj,.sec{padding:72px 0}.hero p,.proj h2+p,.dhead p{font-size:18px}.do li,.rows>div{grid-template-columns:1fr}.crop img{height:240px}.nav div div{gap:16px}.facts dd{font-size:25px}th,td{padding:11px 12px;font-size:15px}thead th{white-space:normal}th:first-child,td:first-child{min-width:150px}.detail section{padding-top:72px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+.fg{padding:24px;border-radius:20px;border:1px solid var(--line);background:#fff;overflow-x:auto}.fg svg{min-width:520px;font-family:inherit}
